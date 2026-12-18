@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Connectivity Readiness Lab | Madhu Poonacha, Director Solutions Engineering India</title>
+<style>
+:root{--bg:#0d1a2b;--p:#14263d;--p2:#1b3350;--tx:#e8eef6;--mu:#93a6bd;--bad:#ff5a5f;--warn:#ffb020;--ok:#38d9c0;--ln:#27415f}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,#1d3a63 0,transparent 60%),var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh;padding-bottom:84px}
+h1,h2,h3{font-family:Georgia,"Iowan Old Style",serif;font-weight:700;margin:0}
+header{padding:18px 22px 6px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}
+header h1{font-size:22px}header small{color:var(--mu);display:block;font:13px system-ui}
+.ctl{display:flex;gap:8px}button{font:inherit;background:var(--p2);color:var(--tx);border:1px solid var(--ln);border-radius:8px;padding:7px 13px;cursor:pointer}button:hover{border-color:var(--ok)}button:focus-visible,input:focus-visible{outline:2px solid var(--ok);outline-offset:2px}
+nav{display:flex;gap:6px;padding:8px 22px;overflow-x:auto;position:sticky;top:0;background:linear-gradient(var(--bg) 70%,transparent);z-index:5}
+nav button{white-space:nowrap;border-radius:20px;position:relative}nav button.on{background:var(--ok);color:#06231f;border-color:var(--ok);font-weight:600}
+#bar{height:3px;background:var(--ln);margin:0 22px}#bar i{display:block;height:100%;width:0;background:var(--warn)}
+main{padding:14px 22px;max-width:1120px;margin:auto}section{display:none;animation:in .35s}section.on{display:block}@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.g{display:grid;grid-template-columns:minmax(260px,1fr) 1.5fr;gap:16px}@media(max-width:800px){.g{grid-template-columns:1fr}}
+.c{background:var(--p);border:1px solid var(--ln);border-radius:14px;padding:16px}.c h3{font-size:17px;margin-bottom:4px}.c p{margin:4px 0 10px;color:var(--mu)}
+label{display:flex;justify-content:space-between;margin-top:12px;font-size:14px}label b{color:var(--warn);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--ok)}
+.k{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}.k div{background:var(--p2);border-radius:10px;padding:10px 12px}.k span{display:block;color:var(--mu);font-size:12.5px}.k strong{font:700 24px Georgia,serif;font-variant-numeric:tabular-nums}
+.bad{color:var(--bad)}.ok{color:var(--ok)}.warn{color:var(--warn)}
+canvas{width:100%;height:230px;display:block;border-radius:10px;background:#0a1524}
+.tg{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--p2);border-radius:10px;cursor:pointer;margin-top:6px}.sw{width:42px;height:22px;border-radius:12px;background:#35506f;position:relative;transition:.25s}.sw:after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.25s}.tg.on .sw{background:var(--bad)}.tg.on .sw:after{left:23px}
+.risk{display:grid;gap:8px;margin-top:12px}.risk div{display:flex;gap:10px;align-items:center;background:var(--p2);border-left:4px solid #35506f;padding:9px 12px;border-radius:8px;opacity:.45;transition:.4s}.risk.live div{opacity:1;border-color:var(--bad)}
+.meter{height:10px;background:#0a1524;border-radius:6px;overflow:hidden;margin-top:6px}.meter i{display:block;height:100%;width:0;background:var(--bad);transition:width .9s}.meter.g2 i{background:var(--ok)}
+.race{margin-top:14px}.race div{margin:8px 0;font-size:13px;color:var(--mu)}
+.seg{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.seg button.on{background:var(--warn);color:#2b1c00;border-color:var(--warn)}
+.stack{display:flex;gap:4px;flex-wrap:wrap;margin-top:8px}.stack u{width:20px;height:20px;border-radius:5px;background:var(--ok);display:inline-block;transition:.3s}.stack u.sa{background:var(--warn);width:30px}
+.ph{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}@media(max-width:800px){.ph{grid-template-columns:1fr}}
+.ph .c{cursor:pointer;transition:.3s}.ph .c.on{border-color:var(--ok);box-shadow:0 0 0 1px var(--ok)}.ph li{margin:5px 0;color:var(--mu);transition:.3s}.ph li.d{color:var(--tx)}.ph li.d:before{content:"✓ ";color:var(--ok)}ul{padding-left:18px;margin:8px 0}.ph ul{list-style:none;padding:0}
+.pill{display:inline-block;background:var(--p2);border:1px solid var(--ln);border-radius:20px;padding:3px 11px;margin:3px 3px 0 0;font-size:13px}
+footer{position:fixed;left:0;right:0;bottom:0;background:#091320ee;border-top:1px solid var(--ln);padding:11px 22px;display:flex;gap:12px;align-items:center;z-index:9}
+#cap{flex:1;font-size:15px;min-height:42px}#st{font-size:12px;color:var(--warn);white-space:nowrap}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<header><div><h1>Connectivity Readiness Lab</h1><small>A 10-minute diagnostic for CTOs and CISOs, plus the India SE growth plan. Built by Madhu Poonacha for the Director, Solutions Engineering – India role.</small></div>
+<div class="ctl"><button id="pl" aria-label="Pause or resume the tour">Pause tour</button><button id="rs">Restart</button></div></header>
+<nav id="nav"></nav><div id="bar"><i></i></div>
+<main>
+<section id="s0"><div class="g"><div class="c"><h3>What you run today</h3><p>Move the sliders to the customer’s real estate. Shadow endpoints show up instantly.</p>
+<label>Microservices <b id="v0a"></b></label><input type="range" id="ms" min="50" max="2000" value="400">
+<label>Legacy gateways <b id="v0b"></b></label><input type="range" id="gw" min="1" max="20" value="4">
+<label>Third-party APIs <b id="v0c"></b></label><input type="range" id="ap" min="10" max="500" value="80">
+<label>Peak surge (UPI, checkout, salary day) <b id="v0d"></b></label><input type="range" id="sg" min="1" max="10" value="2"></div>
+<div class="c"><canvas id="cv" width="640" height="230"></canvas><div class="k"><div><span>Estimated endpoints</span><strong id="o0a"></strong></div><div><span>Shadow APIs (no auth)</span><strong class="bad" id="o0b"></strong></div><div><span>p99 latency at peak</span><strong id="o0c"></strong></div><div><span>Rate-limit breaches</span><strong id="o0d"></strong></div></div></div></div></section>
+
+<section id="s1"><div class="g"><div class="c"><h3>The next six months</h3><p>Teams will connect LLMs straight to internal data. Turn that on and watch.</p>
+<div class="tg" id="tg" role="switch" tabindex="0"><div class="sw"></div><div>Engineering teams deploy internal AI agents and LLMs</div></div>
+<label>Teams connecting LLMs directly <b id="v1a"></b></label><input type="range" id="tm" min="1" max="30" value="15">
+<div class="risk" id="rk"><div>Uncontrolled token spend and single-model lock-in</div><div>PII and DPDP Act leaks through ungoverned MCP tool calls</div><div>Prompt-injection exposure on agent-to-database paths</div></div></div>
+<div class="c"><h3>Exposure without an AI gateway or MCP governance</h3><p>Illustrative model. Adjust to the customer’s numbers.</p>
+<div class="k"><div><span>Direct LLM-to-data links</span><strong id="o1a"></strong></div><div><span>Token spend per month</span><strong class="warn" id="o1b"></strong></div><div><span>PII leak events per month</span><strong class="bad" id="o1c"></strong></div><div><span>Prompt-injection exposure</span><strong class="bad" id="o1d"></strong></div></div>
+<div class="meter"><i id="m1"></i></div><p style="margin-top:8px">Injection exposure meter. Most of these links do not exist in today’s architecture review.</p></div></div></section>
+
+<section id="s2"><div class="g"><div class="c"><h3>Before vs after Kong</h3><p>Assumptions are editable. Every CFO and CISO will push on them, so make them visible.</p>
+<label>Cost per PII incident (₹ lakh) <b id="v2a"></b></label><input type="range" id="ci" min="5" max="100" value="25">
+<label>Share of incidents prevented <b id="v2b"></b></label><input type="range" id="pv" min="40" max="95" value="80">
+<label>Token savings: semantic caching and model routing <b id="v2c"></b></label><input type="range" id="ts" min="10" max="50" value="30">
+<label>Developer onboarding, days today <b id="v2d"></b></label><input type="range" id="ob" min="5" max="45" value="21"></div>
+<div class="c"><div class="k"><div><span>Exposure prevented per year</span><strong class="ok" id="o2a"></strong></div><div><span>LLM spend saved per year</span><strong class="ok" id="o2b"></strong></div><div><span>Onboarding after</span><strong class="ok" id="o2c"></strong></div></div>
+<div class="race"><h3>Who has a business case first?</h3><div>Your SE: CFO and CISO-ready case, live in the room<div class="meter g2"><i id="r1"></i></div></div><div>Competitor: still on slide 3 of 40<div class="meter"><i id="r2" style="background:var(--warn)"></i></div></div></div>
+<p>Proof the method works: at Zenoti the same discipline cut technical evaluation cycles 22% and lifted POC-to-close 18%.</p></div></div></section>
+
+<section id="s3"><div class="g"><div class="c"><h3>India SE pod and deal gating</h3><p>Scarce Principal SAs go where deals are largest and hardest. Core SEs cover the rest.</p>
+<div class="seg" id="sg2"></div>
+<label>Core SEs in the pod <b id="v3a"></b></label><input type="range" id="se" min="6" max="40" value="14">
+<label>Influenced ARR (US$ M) <b id="v3b"></b></label><input type="range" id="ar" min="20" max="120" value="48"><div id="gate" class="stack" style="display:block;margin-top:10px"></div></div>
+<div class="c"><div class="k"><div><span>Principal SAs at 1:3.5</span><strong id="o3a"></strong></div><div><span>Presales cost of influenced ARR</span><strong id="o3b"></strong></div><div><span>Gate</span><strong id="o3c"></strong></div></div><div class="stack" id="pod"></div><p style="margin-top:12px">Gold = Principal SA, teal = Core SE. Cost uses an illustrative US$0.11M per head. Zenoti benchmark: 1:3.5 ratio, presales under 5% of influenced ARR, enterprise win rate up 9 points.</p></div></div></section>
+
+<section id="s4"><div class="ph" id="ph"></div><div class="c" style="margin-top:14px"><h3>What success looks like at day 90</h3><span class="pill">POC cycles down 20%+</span><span class="pill">Top 25 CTO and CISO workshops scheduled</span><span class="pill">One playbook for every discovery call</span><span class="pill">Voice of the Customer flowing to Product and Engineering</span><div class="meter g2" style="margin-top:12px"><i id="m4"></i></div></div></section>
+</main>
+<footer><div id="cap"></div><div id="st"></div></footer>
+<script>
+const $=id=>document.getElementById(id),q=(s,e=document)=>[...e.querySelectorAll(s)];
+const T=['Today’s blind spots','Next 6 months','Before vs after','SE pod model','30-60-90 plan'];
+const fmt=n=>n.toLocaleString('en-IN');
+let cur=0,auto=true,tick=0,STEP=11000,t0=0,raf;
+T.forEach((t,i)=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>{auto=false;go(i);ui()};$('nav').append(b)});
+function go(i){cur=i;q('section').forEach((s,j)=>s.classList.toggle('on',j==i));q('nav button').forEach((b,j)=>b.classList.toggle('on',j==i));$('cap').textContent=S[i].cap;t0=performance.now();S[i].run&&S[i].run();draw()}
+/* tween a control to a target value */
+function tw(id,to,ms=2200,d=0){setTimeout(()=>{const e=$(id),a=+e.value,s=performance.now();(function f(n){const p=Math.min(1,(n-s)/ms),v=a+(to-a)*(1-Math.pow(1-p,3));e.value=Math.round(v);e.dispatchEvent(new Event('input'));if(p<1&&auto)requestAnimationFrame(f)})(s)},d)}
+/* View A: shadow API canvas */
+const cv=$('cv'),cx=cv.getContext('2d');let dots=[];for(let i=0;i<260;i++)dots.push({r:Math.random(),x:(i%26)*24+20,y:Math.floor(i/26)*21+18,p:Math.random()*6});
+function m0(){const ms=+$('ms').value,gw=+$('gw').value,ap=+$('ap').value,sg=+$('sg').value;const ep=ms*5+ap*10,pc=Math.min(35,4+gw*1.1+ap/40),sh=Math.round(ep*pc/100);
+const lat=Math.round(40+gw*6*Math.pow(sg,1.35)),br=sg>3?Math.round((gw*sg)/2.2):0;return{ms,gw,ap,sg,ep,pc,sh,lat,br}}
+function draw(){cx.clearRect(0,0,640,230);const m=m0(),now=performance.now()/500;dots.forEach(d=>{const red=d.r<m.pc/100*1.0;cx.beginPath();cx.fillStyle=red?`rgba(255,90,95,${.55+.45*Math.sin(now+d.p)})`:'#38d9c0';cx.globalAlpha=red?1:.55;cx.arc(d.x,d.y,red?6:4.5,0,7);cx.fill()});cx.globalAlpha=1;cx.fillStyle='#93a6bd';cx.font='12px system-ui';cx.fillText('Red = endpoints nobody governs or authenticates',12,224)}
+function r0(){const m=m0();$('v0a').textContent=fmt(m.ms);$('v0b').textContent=m.gw;$('v0c').textContent=m.ap;$('v0d').textContent=m.sg+'x';$('o0a').textContent=fmt(m.ep);$('o0b').textContent=fmt(m.sh)+' ('+Math.round(m.pc)+'%)';$('o0c').textContent=m.lat+' ms';$('o0c').className=m.lat>400?'bad':m.lat>200?'warn':'ok';$('o0d').textContent=m.br;$('o0d').className=m.br?'bad':'ok'}
+['ms','gw','ap','sg'].forEach(i=>$(i).oninput=r0);
+/* View A2: agentic future */
+let ag=false;function m1(){const t=+$('tm').value,on=ag?1:0;const links=t*3*on,tok=t*4.5*on,pii=Math.round(t*7*on),inj=Math.min(100,t*4.2*on);return{t,links,tok,pii,inj}}
+function r1(){const m=m1();$('v1a').textContent=m.t;$('o1a').textContent=m.links;$('o1b').textContent='₹'+m.tok.toFixed(1)+' L';$('o1c').textContent=m.pii;$('o1d').textContent=Math.round(m.inj)+'/100';$('m1').style.width=m.inj+'%';$('tg').classList.toggle('on',ag);$('rk').classList.toggle('live',ag);r2()}
+$('tm').oninput=r1;$('tg').onclick=()=>{auto=false;ag=!ag;r1();ui()};$('tg').onkeydown=e=>{if(e.key==' '||e.key=='Enter'){e.preventDefault();$('tg').click()}};
+/* ROI */
+function r2(){const m=m1(),ci=+$('ci').value,pv=+$('pv').value,ts=+$('ts').value,ob=+$('ob').value;$('v2a').textContent='₹'+ci+' L';$('v2b').textContent=pv+'%';$('v2c').textContent=ts+'%';$('v2d').textContent=ob;
+const ex=m.pii*12*ci*pv/100/100,sv=m.tok*12*ts/100/100;$('o2a').textContent='₹'+ex.toFixed(1)+' Cr';$('o2b').textContent='₹'+sv.toFixed(1)+' Cr';$('o2c').textContent=Math.max(2,Math.round(ob*.35))+' days'}
+['ci','pv','ts','ob'].forEach(i=>$(i).oninput=r2);
+/* Pod model */
+const SEG={'BFSI and Telco':'SA-led on every pursuit, executive architecture workshops, strict deal gate.','GCCs':'Shared SA coverage by program, reusable reference architectures.','Digital natives':'SE-led with self-serve sandboxes. SA joins only on gate triggers.'};let sgi=0;
+Object.keys(SEG).forEach((k,i)=>{const b=document.createElement('button');b.textContent=k;b.onclick=()=>{auto=false;sgi=i;r3();ui()};$('sg2').append(b)});
+function r3(){const se=+$('se').value,ar=+$('ar').value,sa=Math.max(1,Math.round(se/3.5)),pct=(se+sa)*.11/ar*100;$('v3a').textContent=se;$('v3b').textContent='$'+ar+'M';$('o3a').textContent=sa;$('o3b').textContent=pct.toFixed(1)+'%';$('o3c').textContent=pct<5?'Within 5%':'Over 5%';$('o3c').className=pct<5?'ok':'bad';
+$('pod').innerHTML='<u class="sa"></u>'.repeat(sa)+'<u></u>'.repeat(se);q('#sg2 button').forEach((b,i)=>b.classList.toggle('on',i==sgi));$('gate').innerHTML='<b>'+Object.keys(SEG)[sgi]+':</b> '+SEG[Object.keys(SEG)[sgi]]}
+['se','ar'].forEach(i=>$(i).oninput=r3);
+/* 30-60-90 */
+const PH=[['Days 1 to 30',['Audit POC win and loss friction','Baseline SA-to-SE ratios','Standardize discovery playbooks']],['Days 31 to 60',['Launch self-serve AI Gateway sandbox blueprints','Launch MCP sandbox blueprints','Cut POC cycles by 20%+']],['Days 61 to 90',['Executive Architecture Workshops, top 25 CTOs and CISOs','Run with the India RVP Sales','Structured Voice of the Customer to Product and Engineering']]];
+let ph=-1;$('ph').innerHTML=PH.map((p,i)=>`<div class="c" data-i="${i}"><h3>${p[0]}</h3><ul>${p[1].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+q('#ph .c').forEach(c=>c.onclick=()=>{auto=false;ph=+c.dataset.i;r4(true);ui()});
+function r4(all){q('#ph .c').forEach((c,i)=>{c.classList.toggle('on',i==ph);q('li',c).forEach(l=>l.classList.toggle('d',i<=ph))});$('m4').style.width=(ph+1)/3*100+'%'}
+/* Scripted tour */
+const S=[
+{cap:'The SE starts with the customer’s own numbers. Within seconds, ungoverned endpoints appear that no architecture review listed.',run(){tw('ms',1400,3500);tw('gw',9,3000,800);tw('ap',260,3200,400);tw('sg',7,3500,3500)}},
+{cap:'Then the SE moves six months ahead. When 15 teams wire LLMs to internal data, spend, PII and injection risk grow together.',run(){ag=false;r1();$('tm').value=15;setTimeout(()=>{ag=true;r1()},1500);tw('tm',24,3500,4000)}},
+{cap:'Now the SE gives the CFO and CISO a number. Prevented exposure, saved token spend and faster onboarding, with every assumption on screen.',run(){$('r1').style.width='0';$('r2').style.width='0';setTimeout(()=>{$('r1').style.width='100%';$('r1').style.transition='width 5s';$('r2').style.transition='width 9s';$('r2').style.width='7.5%'},300);tw('ts',38,3000,1500)}},
+{cap:'To run this at scale: principal SAs go to BFSI, telco and GCC pursuits, Core SEs cover the rest, and presales cost stays under 5% of influenced ARR.',run(){tw('se',24,3500);tw('ar',78,3500,2500);[0,1,2].forEach(i=>setTimeout(()=>{sgi=i;r3()},1500+i*2800))}},
+{cap:'The first 90 days: audit friction, launch self-serve sandboxes, then take executive architecture workshops to the top 25 CTOs and CISOs.',run(){ph=-1;r4();[0,1,2].forEach(i=>setTimeout(()=>{ph=i;r4()},700+i*3000))}}];
+function ui(){$('st').textContent=auto?'Tour running':'You are in control';$('pl').textContent=auto?'Pause tour':'Resume tour'}
+function loop(n){if(auto){const p=(n-t0)/STEP;$('bar').firstChild.style.width=Math.min(100,p*100)+'%';if(p>=1){go((cur+1)%5)}}else $('bar').firstChild.style.width='0';draw();requestAnimationFrame(loop)}
+$('pl').onclick=()=>{auto=!auto;ui();if(auto)go(cur)};$('rs').onclick=()=>{auto=true;ag=false;ui();[['ms',400],['gw',4],['ap',80],['sg',2],['tm',15],['se',14],['ar',48],['ts',30]].forEach(([i,v])=>$(i).value=v);sgi=0;r0();r1();r3();go(0)};
+r0();r1();r3();r4();go(0);ui();requestAnimationFrame(loop);
+</script></body></html>
